@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://estudioopus.netlify.app/sitemap.xml
+Sitemap: https://estudioopus.com.br/sitemap.xml
