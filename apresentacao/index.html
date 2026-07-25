@@ -113,11 +113,13 @@ h1{
 }
 /* .on = onda automática (dispara sozinha ao entrar na tela — o celular
    vê o efeito sem precisar tocar). hover só complementa no desktop. */
-.verbo.on,
-.verbo:hover{color:var(--dourado);-webkit-text-stroke-color:var(--dourado)}
+.verbo.on{color:var(--dourado);-webkit-text-stroke-color:var(--dourado)}
+@media (hover:hover) and (pointer:fine){
+  .verbo:hover{color:var(--dourado);-webkit-text-stroke-color:var(--dourado)}
+}
 @supports not (-webkit-text-stroke:1px black){
   .verbo{color:var(--alabastro)}
-  .verbo.on,.verbo:hover{color:var(--dourado)}
+  .verbo.on{color:var(--dourado)}
 }
 
 /* ============================================================
@@ -136,7 +138,11 @@ h1{
      chegar. .35 = 3,15:1, passa AA para texto grande e ainda lê como fantasma. */
   -webkit-text-fill-color:rgba(245,245,240,.35);
   will-change:background-size;
+  transition:background-size 1100ms var(--ease);
 }
+/* preenchimento por gatilho — usado no celular e sempre que o GSAP não
+   estiver disponível. O scrub fica só no desktop. */
+.lapida.cheia{background-size:100% 100%}
 @supports not ((-webkit-background-clip:text) or (background-clip:text)){
   .lapida{-webkit-text-fill-color:var(--alabastro);background:none}
 }
@@ -167,7 +173,10 @@ h1{
   transition:background-color var(--t-micro) var(--ease);
 }
 .proj:last-of-type{border-bottom:1px solid var(--fio)}
-.proj:hover,.proj:focus-visible{background:rgba(245,245,240,.03);outline:none}
+.proj:focus-visible{background:rgba(245,245,240,.03);outline:none}
+@media (hover:hover) and (pointer:fine){
+  .proj:hover{background:rgba(245,245,240,.03)}
+}
 .proj__num{
   font-family:var(--mono);font-size:.9375rem;color:var(--dourado);
   padding-top:.55rem;letter-spacing:.06em;
@@ -193,20 +202,26 @@ h1{
   display:inline-flex;align-items:center;gap:.5rem;
 }
 .proj__link .seta{transition:transform var(--t-micro) var(--ease);display:inline-block}
-.proj:hover .seta{transform:translate(3px,-3px)}
+@media (hover:hover) and (pointer:fine){
+  .proj:hover .seta{transform:translate(3px,-3px)}
+}
 
 /* imagem do case — reveal por clip na FIGURE + parallax no IMG.
    Separados de propósito: se os dois vivessem no mesmo elemento, o tween de
    transform do parallax apagaria o do reveal. */
-/* fio dourado que cresce da esquerda no hover da linha do projeto —
-   compensa a ausência de imagem sem custar um byte de rede */
+/* fio dourado que cresce da esquerda no hover da linha do projeto.
+   ⚠️ Guardado em @media (hover:hover): no celular o :hover "gruda" depois do
+   toque e a linha ficava piscando/entrando e saindo sozinha. */
 .proj{position:relative}
 .proj::after{
   content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;
   background:var(--dourado);
   transition:width var(--t-normal) var(--ease);
 }
-.proj:hover::after,.proj:focus-visible::after{width:100%}
+.proj:focus-visible::after{width:100%}
+@media (hover:hover) and (pointer:fine){
+  .proj:hover::after{width:100%}
+}
 
 /* ============================================================
    4 · MÉTODO — o único corte em alabastro
@@ -265,7 +280,11 @@ h1{
   padding:1.15rem 2.25rem;text-decoration:none;
   transition:background-color var(--t-micro) var(--ease),transform var(--t-micro) var(--ease);
 }
-.cta:hover,.cta:focus-visible{background:#D4AF37;transform:translateY(-2px);outline:none}
+.cta:focus-visible{background:#D4AF37;outline:none}
+.cta:active{background:#D4AF37}
+@media (hover:hover) and (pointer:fine){
+  .cta:hover{background:#D4AF37;transform:translateY(-2px)}
+}
 
 /* contatos secundários — Instagram e volta pra home.
    Resolve o beco sem saída: antes, a única saída da página era o WhatsApp. */
@@ -279,7 +298,10 @@ h1{
   transition:background-size var(--t-normal) var(--ease),color var(--t-micro) var(--ease);
   padding-bottom:2px;
 }
-.contatos a:hover,.contatos a:focus-visible{background-size:100% 1px;color:var(--dourado);outline:none}
+.contatos a:focus-visible{background-size:100% 1px;color:var(--dourado);outline:none}
+@media (hover:hover) and (pointer:fine){
+  .contatos a:hover{background-size:100% 1px;color:var(--dourado)}
+}
 .assinatura{
   margin:var(--s4) 0 0;padding-top:var(--s2);border-top:1px solid var(--fio);
   font-family:var(--mono);font-size:.8125rem;letter-spacing:.04em;
@@ -555,36 +577,60 @@ h1{
 })();
 </script>
 
-<!-- GSAP entra SÓ para os efeitos que exigem scrub (progresso atrelado ao
-     scroll). IntersectionObserver não faz isso — só sabe "entrou/saiu". -->
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
 <script>
-window.addEventListener('load', function(){
-  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var lapida = document.querySelector('.lapida');
+/* LAPIDAÇÃO — três caminhos, do mais simples ao mais rico:
+   1. movimento reduzido  → estado final, sem animar
+   2. toque / sem GSAP    → preenchimento por gatilho (transição CSS)
+   3. desktop com ponteiro→ scrub: o ouro segue a posição do scroll
 
+   O GSAP (~70 KB) é baixado SOB DEMANDA, só no caminho 3. No celular —
+   que é o canal principal desta página — ele nunca chega a ser pedido. */
+(function(){
+  var lapida = document.querySelector('.lapida');
   if (!lapida) return;
 
-  if (reduz || typeof gsap === 'undefined') {
-    lapida.style.backgroundSize = '100% 100%';   // já preenchida, sem movimento
-    return;
+  var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var desktop = matchMedia('(hover:hover) and (pointer:fine)').matches;
+
+  function encher(){ lapida.classList.add('cheia'); }
+
+  // 1 · movimento reduzido
+  if (reduz) { lapida.style.transition = 'none'; encher(); return; }
+
+  // 2 · toque (ou qualquer falha do caminho 3)
+  function porGatilho(){
+    if (!('IntersectionObserver' in window)) return encher();
+    var obs = new IntersectionObserver(function(ents){
+      ents.forEach(function(e){ if (e.isIntersecting){ encher(); obs.disconnect(); } });
+    }, { threshold: 0.35 });
+    obs.observe(lapida);
   }
 
-  gsap.registerPlugin(ScrollTrigger);
+  if (!desktop) { porGatilho(); return; }
 
-  /* LAPIDAÇÃO — o ouro preenche a frase conforme o scroll.
-     Único efeito que exige GSAP: scrub é progresso atrelado à posição do
-     scroll, coisa que IntersectionObserver não faz.
-     background-size é composto pelo GPU; nada de layout. */
-  gsap.to(lapida, {
-    backgroundSize: '100% 100%',
-    ease: 'none',                 // scrub exige ease none
-    scrollTrigger: { trigger: lapida, start: 'top 78%', end: 'bottom 45%', scrub: 0.6 }
-  });
+  // 3 · desktop → carrega GSAP e faz o scrub
+  function carregar(src){
+    return new Promise(function(ok, erro){
+      var s = document.createElement('script');
+      s.src = src; s.onload = ok; s.onerror = erro;
+      document.head.appendChild(s);
+    });
+  }
 
-  ScrollTrigger.refresh();
-});
+  carregar('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js')
+    .then(function(){ return carregar('https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js'); })
+    .then(function(){
+      gsap.registerPlugin(ScrollTrigger);
+      lapida.style.transition = 'none';   // quem controla é o scrub
+      gsap.to(lapida, {
+        backgroundSize: '100% 100%',
+        ease: 'none',                     // scrub exige ease none
+        scrollTrigger: { trigger: lapida, start: 'top 78%', end: 'bottom 45%', scrub: 0.6 }
+      });
+      ScrollTrigger.refresh();
+    })
+    .catch(porGatilho);   // CDN fora do ar / bloqueada → o efeito ainda acontece
+})();
 </script>
 </body>
 </html>
