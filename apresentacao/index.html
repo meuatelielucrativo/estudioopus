@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opus Studio — Soluções digitais sob medida</title>
+<meta name="description" content="Seu negócio já é bom. Falta a presença digital estar à altura. Construímos soluções sob medida — nada de template, nada de maquiagem.">
+<link rel="canonical" href="https://estudioopus.com.br/apresentacao/">
+<link rel="icon" href="../opus-favicon.svg" type="image/svg+xml">
+
+<!-- Preview do WhatsApp: é assim que o link aparece quando encaminhado. Crítico. -->
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://estudioopus.com.br/apresentacao/">
+<meta property="og:title" content="Opus Studio — Soluções digitais sob medida">
+<meta property="og:description" content="Seu negócio já é bom. Falta a presença digital estar à altura. Nada de template, nada de maquiagem.">
+<meta property="og:image" content="https://estudioopus.com.br/og-image.jpg">
+<meta property="og:locale" content="pt_BR">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+
+<style>
+/* ============================================================
+   TOKENS — SPEC_Pagina_Apresentacao.md
+   Contraste medido: dourado/obsidiana 7,17:1 (AA+AAA) ·
+   dourado/alabastro 2,30:1 (REPROVA — por isso a base é obsidiana)
+   ============================================================ */
+:root{
+  --obsidiana:#1A1A1A;
+  --carvao:#2C2C2C;
+  --dourado:#C5A059;
+  --alabastro:#F5F5F0;
+  --alabastro-70:rgba(245,245,240,.70);  /* 8,3:1 sobre obsidiana — AA */
+  --alabastro-45:rgba(245,245,240,.60);  /* era .45 = 4,28:1 e reprovava AA
+                                            em texto de 12-13px. .60 = 5,7:1 */
+  --fio:rgba(245,245,240,.14);
+  --fio-escuro:rgba(26,26,26,.14);
+
+  --serif:'Cormorant Garamond',Georgia,serif;
+  --sans:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+
+  /* espaçamento derivado da entrelinha 1.6 */
+  --s1:1.6rem; --s2:3.2rem; --s3:4.8rem; --s4:6.4rem; --s5:9.6rem;
+
+  /* motion — tabela Premium da casa */
+  --ease:cubic-bezier(.4,0,.2,1);
+  --t-micro:350ms; --t-normal:500ms; --t-macro:800ms;
+
+  --gutter:clamp(1.5rem,5vw,4rem);
+  --max:1200px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--obsidiana);color:var(--alabastro);
+  font-family:var(--sans);font-size:1.125rem;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.medida{max-width:68ch}
+
+.overline{
+  font-family:var(--mono);font-size:.8125rem;font-weight:400;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--dourado);
+  margin:0 0 var(--s1);
+}
+.fio{border:0;border-top:1px solid var(--fio);margin:0}
+
+/* ============================================================
+   1 · HERO
+   ============================================================ */
+.hero{padding:var(--s4) 0 var(--s5)}
+.hero__marca{display:flex;align-items:center;gap:.9rem;margin-bottom:var(--s4)}
+.hero__marca svg{width:34px;height:34px;flex:none}
+.hero__marca span{font-family:var(--mono);font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:var(--alabastro-70)}
+
+h1{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(3rem,11vw,8.5rem);line-height:.92;letter-spacing:-.02em;
+  margin:0 0 var(--s2);
+}
+.hero__sub{
+  font-size:clamp(1.125rem,2.2vw,1.375rem);line-height:1.6;
+  color:var(--alabastro-70);max-width:56ch;margin:0 0 var(--s4);
+}
+
+/* frase-navegação · verbos vazados que preenchem no hover */
+.verbos{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(1.75rem,5.5vw,3.75rem);line-height:1.25;
+  margin:0;
+}
+.verbo{
+  color:transparent;
+  -webkit-text-stroke:1.2px var(--alabastro);
+  paint-order:stroke fill;
+  display:inline-block;will-change:color;
+  transition:color var(--t-micro) var(--ease),
+             -webkit-text-stroke-color var(--t-micro) var(--ease);
+}
+/* .on = onda automática (dispara sozinha ao entrar na tela — o celular
+   vê o efeito sem precisar tocar). hover só complementa no desktop. */
+.verbo.on,
+.verbo:hover{color:var(--dourado);-webkit-text-stroke-color:var(--dourado)}
+@supports not (-webkit-text-stroke:1px black){
+  .verbo{color:var(--alabastro)}
+  .verbo.on,.verbo:hover{color:var(--dourado)}
+}
+
+/* ============================================================
+   LAPIDAÇÃO — a frase que se preenche de ouro conforme o scroll
+   É a metáfora da marca literalizada. Scrub via ScrollTrigger.
+   ============================================================ */
+.lapidacao{padding:var(--s5) 0;overflow:hidden}
+.lapida{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(2.5rem,10vw,7rem);line-height:1;letter-spacing:-.02em;
+  margin:0;display:inline-block;
+  background-image:linear-gradient(90deg,var(--dourado) 0%,var(--dourado) 100%);
+  background-repeat:no-repeat;background-size:0% 100%;
+  -webkit-background-clip:text;background-clip:text;
+  /* estado "não lapidado". Era .18 = 1,77:1 e ficava ilegível antes do ouro
+     chegar. .35 = 3,15:1, passa AA para texto grande e ainda lê como fantasma. */
+  -webkit-text-fill-color:rgba(245,245,240,.35);
+  will-change:background-size;
+}
+@supports not ((-webkit-background-clip:text) or (background-clip:text)){
+  .lapida{-webkit-text-fill-color:var(--alabastro);background:none}
+}
+
+/* ============================================================
+   2 · PROVA — barra de credibilidade em texto puro
+   ============================================================ */
+.prova{padding:var(--s3) 0}
+.prova__lista{
+  font-family:var(--mono);font-size:clamp(.8125rem,1.5vw,.9375rem);
+  letter-spacing:.04em;color:var(--alabastro-70);
+  margin:0;display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;list-style:none;padding:0;
+}
+.prova__lista li+li::before{content:"·";margin-right:1.25rem;color:var(--dourado)}
+
+/* ============================================================
+   3 · PROJETOS — índice numerado com fios
+   ============================================================ */
+.projetos{padding:var(--s4) 0}
+.projetos h2{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(2rem,5vw,3.5rem);line-height:1;margin:0 0 var(--s3);
+}
+.proj{
+  display:grid;grid-template-columns:auto 1fr;gap:.75rem var(--s1);
+  padding:var(--s2) 0;border-top:1px solid var(--fio);
+  text-decoration:none;
+  transition:background-color var(--t-micro) var(--ease);
+}
+.proj:last-of-type{border-bottom:1px solid var(--fio)}
+.proj:hover,.proj:focus-visible{background:rgba(245,245,240,.03);outline:none}
+.proj__num{
+  font-family:var(--mono);font-size:.9375rem;color:var(--dourado);
+  padding-top:.55rem;letter-spacing:.06em;
+}
+.proj__corpo{min-width:0}
+.proj__cliente{
+  font-family:var(--mono);font-size:.8125rem;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--alabastro-45);margin:0 0 .5rem;
+}
+.proj__nome{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(1.75rem,4.5vw,2.75rem);line-height:1.1;margin:0 0 var(--s1);
+}
+.proj__desc{color:var(--alabastro-70);margin:0 0 var(--s1);max-width:60ch;font-size:1rem}
+.proj__desc b{color:var(--alabastro);font-weight:500}
+.tags{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:0 0 var(--s1)}
+.tags li{
+  font-family:var(--mono);font-size:.75rem;letter-spacing:.06em;
+  padding:.3rem .7rem;border:1px solid var(--fio);color:var(--alabastro-70);
+}
+.proj__link{
+  font-family:var(--mono);font-size:.875rem;letter-spacing:.06em;color:var(--dourado);
+  display:inline-flex;align-items:center;gap:.5rem;
+}
+.proj__link .seta{transition:transform var(--t-micro) var(--ease);display:inline-block}
+.proj:hover .seta{transform:translate(3px,-3px)}
+
+/* imagem do case — reveal por clip na FIGURE + parallax no IMG.
+   Separados de propósito: se os dois vivessem no mesmo elemento, o tween de
+   transform do parallax apagaria o do reveal. */
+/* fio dourado que cresce da esquerda no hover da linha do projeto —
+   compensa a ausência de imagem sem custar um byte de rede */
+.proj{position:relative}
+.proj::after{
+  content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;
+  background:var(--dourado);
+  transition:width var(--t-normal) var(--ease);
+}
+.proj:hover::after,.proj:focus-visible::after{width:100%}
+
+/* ============================================================
+   4 · MÉTODO — o único corte em alabastro
+   Sem dourado aqui: reprovaria contraste. O acento vira obsidiana.
+   ============================================================ */
+.metodo{background:var(--alabastro);color:var(--obsidiana);padding:var(--s5) 0}
+.lockup{position:relative;margin:0 0 var(--s3);line-height:.9}
+.lockup__base{
+  display:block;font-family:var(--serif);font-weight:400;
+  font-size:clamp(2.25rem,7vw,4.5rem);text-transform:uppercase;letter-spacing:.01em;
+}
+.lockup__over{
+  display:block;font-family:var(--serif);font-style:italic;font-weight:300;
+  font-size:clamp(3rem,9.5vw,6.25rem);color:var(--obsidiana);
+  -webkit-text-stroke:4px var(--alabastro);paint-order:stroke fill;
+  margin-top:-.28em;margin-left:.6em;
+}
+.metodo p{color:rgba(26,26,26,.78)}
+/* VERSAL ELEVADA (não capitular flutuante).
+   A capitular com float ocupa 2 linhas por definição — a letra desce e o
+   texto contorna. Aqui a letra fica grande e SÓ na 1ª linha: sem float,
+   ela apenas eleva a altura da primeira linha e não invade a segunda. */
+.metodo .medida > p:first-of-type::first-letter{
+  font-family:var(--serif);font-size:3.4em;font-weight:400;
+  line-height:1;vertical-align:-.14em;padding-right:.04em;
+}
+.pilares{
+  list-style:none;padding:0;margin:var(--s3) 0 0;
+  display:grid;gap:var(--s2);grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+.pilares h3{
+  font-family:var(--mono);font-size:.8125rem;letter-spacing:.1em;text-transform:uppercase;
+  margin:0 0 .75rem;padding-top:var(--s1);border-top:1px solid var(--fio-escuro);
+}
+.pilares p{margin:0;font-size:1rem}
+.demo{
+  margin:var(--s3) 0 0;padding:var(--s2);border:1px solid var(--fio-escuro);
+}
+.demo code{
+  font-family:var(--mono);font-size:.8125rem;line-height:1.9;
+  display:block;overflow-x:auto;white-space:pre;color:var(--obsidiana);
+}
+.demo figcaption{margin-top:var(--s1);font-size:.9375rem;color:rgba(26,26,26,.7)}
+
+/* ============================================================
+   5 · FECHO
+   ============================================================ */
+.fecho{padding:var(--s5) 0 var(--s4);text-align:left}
+.fecho h2{
+  font-family:var(--serif);font-weight:300;
+  font-size:clamp(2rem,6vw,4rem);line-height:1.05;margin:0 0 var(--s2);max-width:20ch;
+}
+.cta{
+  display:inline-block;background:var(--dourado);color:var(--obsidiana);
+  font-family:var(--sans);font-weight:500;font-size:1.0625rem;letter-spacing:.01em;
+  padding:1.15rem 2.25rem;text-decoration:none;
+  transition:background-color var(--t-micro) var(--ease),transform var(--t-micro) var(--ease);
+}
+.cta:hover,.cta:focus-visible{background:#D4AF37;transform:translateY(-2px);outline:none}
+.assinatura{
+  margin:var(--s4) 0 0;padding-top:var(--s2);border-top:1px solid var(--fio);
+  font-family:var(--mono);font-size:.8125rem;letter-spacing:.04em;
+  color:var(--alabastro-45);display:grid;gap:.4rem;
+}
+.rodape{padding:var(--s2) 0 var(--s3);display:flex;align-items:center;gap:1rem}
+.rodape svg{width:26px;height:26px}
+.rodape span{font-family:var(--mono);font-size:.75rem;letter-spacing:.1em;color:var(--alabastro-45)}
+
+/* ============================================================
+   MOBILE — o alvo real: link aberto no WhatsApp, 375px
+   ============================================================ */
+@media (max-width:600px){
+  .demo{padding:var(--s1)}                 /* 51px de padding sobrava 225px p/ o código */
+  .demo code{font-size:.75rem}
+  .lockup__over{margin-left:.3em}          /* 28.8px de recuo é muito em 327px */
+  .hero{padding:var(--s3) 0 var(--s4)}
+  .metodo{padding:var(--s4) 0}
+  .fecho{padding:var(--s4) 0 var(--s2)}
+  .cta{display:block;text-align:center}    /* alvo de toque cheio */
+  .proj{gap:.5rem 1rem}
+  .prova__lista{gap:.4rem .8rem}
+  .prova__lista li+li::before{margin-right:.8rem}
+}
+
+/* ============================================================
+   MOTION — entrada 500ms, stagger 60-80ms, sem overshoot
+   ============================================================ */
+.reveal{
+  opacity:0;transform:translateY(16px);
+  transition:opacity var(--t-normal) var(--ease),
+             transform var(--t-normal) var(--ease);
+}
+.reveal.is-in{opacity:1;transform:none}
+/* sem JS: nada fica invisível */
+.no-js .reveal{opacity:1;transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{
+    animation-duration:.01ms!important;transition-duration:.01ms!important;
+  }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ 1 · HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="hero__marca reveal">
+      <svg viewBox="0 0 120 120" role="img" aria-label="Opus Studio">
+        <defs><linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F2E4B0"/><stop offset=".45" stop-color="#C9A45B"/><stop offset="1" stop-color="#876829"/>
+        </linearGradient></defs>
+        <circle cx="60" cy="60" r="44" fill="none" stroke="url(#gold)" stroke-width="7"/>
+        <polygon points="60,44 44,60 60,60" fill="#2a2418"/>
+        <polygon points="44,60 60,76 60,60" fill="#1b1710"/>
+        <polygon points="60,44 76,60 60,76" fill="url(#gold)"/>
+        <polygon points="60,44 76,60 60,76 44,60" fill="none" stroke="#C5A059" stroke-width=".9"/>
+      </svg>
+      <span>Opus Studio</span>
+    </div>
+
+    <h1 class="reveal">Seu negócio já&nbsp;é&nbsp;bom.</h1>
+
+    <p class="hero__sub reveal">
+      Falta a presença digital estar à altura. Construímos soluções sob medida —
+      nada de template, nada de maquiagem.
+    </p>
+
+    <!-- spans, não links: a frase é declaração, não navegação. Como link,
+         o toque no celular disparava um salto de âncora indesejado. -->
+    <p class="verbos reveal">
+      Nós <span class="verbo">desenhamos</span>,
+      <span class="verbo">escrevemos</span>,
+      <span class="verbo">construímos</span> e
+      <span class="verbo">publicamos</span>.
+    </p>
+  </div>
+</header>
+
+<!-- ============ 2 · PROVA ============ -->
+<section class="prova" aria-label="Clientes">
+  <div class="wrap">
+    <hr class="fio">
+    <ul class="prova__lista reveal" style="margin-top:var(--s2)">
+      <li>Construtora Olympus</li>
+      <li>Abiff Joias</li>
+      <li>Ateliê Sheila Amorim</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ 3 · PROJETOS ============ -->
+<section class="projetos" id="projetos">
+  <div class="wrap">
+    <p class="overline reveal">No ar, funcionando</p>
+    <h2 class="reveal">Três negócios.<br>Três problemas diferentes.</h2>
+
+    <!-- VERIFICAR ANTES DE PUBLICAR: fatos e URLs -->
+    <a class="proj reveal" href="https://olympusdaox.com" target="_blank" rel="noopener">
+      <span class="proj__num">01</span>
+      <div class="proj__corpo">
+        <p class="proj__cliente">Construtora · Rio de Janeiro</p>
+        <h3 class="proj__nome">Construtora Olympus</h3>
+        <p class="proj__desc">
+          <b>O problema:</b> uma construtora com obras entregues e nenhuma presença digital —
+          quem pesquisava o nome não encontrava nada.
+          <b>O que fizemos:</b> site imersivo com scroll cinematográfico, construído do zero,
+          sem template. <b>Onde está:</b> no ar, em domínio próprio.
+        </p>
+        <ul class="tags"><li>Site imersivo</li><li>Scroll cinematográfico</li><li>SEO técnico</li></ul>
+        <span class="proj__link">Ver o site ao vivo <span class="seta">↗</span></span>
+      </div>
+    </a>
+
+    <a class="proj reveal" href="https://abiffjoias.netlify.app/" target="_blank" rel="noopener">
+      <span class="proj__num">02</span>
+      <div class="proj__corpo">
+        <p class="proj__cliente">Joalheria</p>
+        <h3 class="proj__nome">Abiff Joias</h3>
+        <p class="proj__desc">
+          <b>O problema:</b> peça de alto valor apresentada como catálogo comum —
+          o site não fazia jus ao produto.
+          <b>O que fizemos:</b> narrativa da pedra bruta à joia acabada, conduzida pelo scroll.
+          <b>Onde está:</b> no ar.
+        </p>
+        <ul class="tags"><li>Site imersivo</li><li>Direção de arte</li><li>Narrativa de produto</li></ul>
+        <span class="proj__link">Ver o site ao vivo <span class="seta">↗</span></span>
+      </div>
+    </a>
+
+    <a class="proj reveal" href="https://ateliersheilaamorim.com.br/" target="_blank" rel="noopener">
+      <span class="proj__num">03</span>
+      <div class="proj__corpo">
+        <p class="proj__cliente">Ateliê artesanal</p>
+        <h3 class="proj__nome">Ateliê Sheila Amorim</h3>
+        <p class="proj__desc">
+          <b>O problema:</b> trabalho feito à mão, vendido só por rede social,
+          sem página própria e sem nenhuma medição.
+          <b>O que fizemos:</b> site com catálogo, carrinho leve e analytics instalado —
+          dá para saber o que funciona. <b>Onde está:</b> no ar, com domínio próprio.
+        </p>
+        <ul class="tags"><li>Catálogo</li><li>Performance</li><li>Analytics</li></ul>
+        <span class="proj__link">Ver o site ao vivo <span class="seta">↗</span></span>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- ============ 3.5 · LAPIDAÇÃO — o efeito-assinatura ============ -->
+<section class="lapidacao" aria-label="Do bruto ao resultado">
+  <div class="wrap">
+    <p class="lapida">Do bruto<br>ao resultado.</p>
+  </div>
+</section>
+
+<!-- ============ 4 · MÉTODO (corte alabastro) ============ -->
+<section class="metodo" id="metodo">
+  <div class="wrap">
+    <h2 class="lockup reveal">
+      <span class="lockup__base">Não fazemos</span>
+      <span class="lockup__over">sites</span>
+    </h2>
+
+    <div class="medida">
+      <p class="reveal">
+        Construímos a infraestrutura digital que um negócio sólido precisa para funcionar
+        melhor e parecer exatamente o que já é. Cada projeto é escrito do zero — sem tema
+        comprado, sem construtor de arrastar e soltar, sem camada de maquiagem sobre um
+        molde que mil empresas usam.
+      </p>
+      <p class="reveal">
+        Isso não é preciosismo. É a diferença entre um site que existe e um site que
+        trabalha para você.
+      </p>
+    </div>
+
+    <ul class="pilares">
+      <li class="reveal"><h3>Escopo fechado</h3><p>Você sabe exatamente o que está contratando, antes de começar. Sem surpresa no meio do caminho.</p></li>
+      <li class="reveal"><h3>Prazo definido</h3><p>Data de entrega combinada e cumprida. Um marco visível já na primeira semana.</p></li>
+      <li class="reveal"><h3>Código próprio</h3><p>Nada de tema comprado. O que é seu foi escrito para você, e pode crescer depois.</p></li>
+    </ul>
+
+    <figure class="demo reveal">
+      <code>h2::first-letter { font-size: 3.2em; float: left; }</code>
+      <figcaption>
+        Uma linha. É o que separa a letra capitular desta página de um construtor visual,
+        onde o mesmo efeito exige quebrar o título em duas caixas de texto — e o Google
+        passa a ler o seu título como pedaços soltos. Detalhes assim não aparecem
+        na proposta. Aparecem no resultado.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 5 · FECHO ============ -->
+<footer class="fecho">
+  <div class="wrap">
+    <h2 class="reveal">Se o seu negócio já é sólido, a presença digital dele deveria ser também.</h2>
+
+    <a class="cta reveal" href="https://wa.me/5521995764264?text=Ol%C3%A1%2C%20vim%20pela%20apresenta%C3%A7%C3%A3o%20da%20Opus%20Studio."
+       target="_blank" rel="noopener">Conversar sobre o seu projeto</a>
+
+    <div class="assinatura reveal">
+      <span>Construtora Olympus — construtora — 2026</span>
+      <span>Abiff Joias — joalheria — 2026</span>
+      <span>Ateliê Sheila Amorim — ateliê — 2026</span>
+    </div>
+
+    <div class="rodape">
+      <svg viewBox="0 0 120 120" role="img" aria-label="Opus Studio">
+        <defs><linearGradient id="gold2" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F2E4B0"/><stop offset=".45" stop-color="#C9A45B"/><stop offset="1" stop-color="#876829"/>
+        </linearGradient></defs>
+        <circle cx="60" cy="60" r="44" fill="none" stroke="url(#gold2)" stroke-width="7"/>
+        <polygon points="60,44 76,60 60,76" fill="url(#gold2)"/>
+        <polygon points="60,44 76,60 60,76 44,60" fill="none" stroke="#C5A059" stroke-width=".9"/>
+      </svg>
+      <span>Do bruto ao resultado</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* Reveals de entrada: IntersectionObserver + transição CSS.
+   Continua sem GSAP aqui — fade-up não justifica a biblioteca.
+   Easing (.4,0,.2,1) e duração (500ms) vivem no CSS; o JS só faz o stagger. */
+(function(){
+  var els = document.querySelectorAll('.reveal');
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (reduz || !('IntersectionObserver' in window)) {
+    els.forEach(function(el){ el.classList.add('is-in'); });
+  } else {
+    var obs = new IntersectionObserver(function(entradas){
+      var i = 0;
+      entradas.forEach(function(e){
+        if (!e.isIntersecting) return;
+        e.target.style.transitionDelay = (i * 70) + 'ms';
+        e.target.classList.add('is-in');
+        obs.unobserve(e.target);
+        i++;
+      });
+    }, { rootMargin:'0px 0px -12% 0px', threshold:0.01 });
+    els.forEach(function(el){ obs.observe(el); });
+  }
+
+  /* Onda dourada nos verbos — dispara sozinha ao entrar na tela.
+     No celular não há hover: o efeito precisa se mostrar sem toque. */
+  var verbos = document.querySelectorAll('.verbo');
+  if (verbos.length && !reduz && 'IntersectionObserver' in window) {
+    var obsV = new IntersectionObserver(function(ents){
+      ents.forEach(function(e){
+        if (!e.isIntersecting) return;
+        obsV.disconnect();
+        verbos.forEach(function(v, i){
+          setTimeout(function(){ v.classList.add('on'); }, 500 + i*160);
+          setTimeout(function(){ v.classList.remove('on'); }, 500 + i*160 + 900);
+        });
+      });
+    }, { threshold:0.5 });
+    obsV.observe(verbos[0]);
+  }
+})();
+</script>
+
+<!-- GSAP entra SÓ para os efeitos que exigem scrub (progresso atrelado ao
+     scroll). IntersectionObserver não faz isso — só sabe "entrou/saiu". -->
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+<script>
+window.addEventListener('load', function(){
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var lapida = document.querySelector('.lapida');
+
+  if (!lapida) return;
+
+  if (reduz || typeof gsap === 'undefined') {
+    lapida.style.backgroundSize = '100% 100%';   // já preenchida, sem movimento
+    return;
+  }
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  /* LAPIDAÇÃO — o ouro preenche a frase conforme o scroll.
+     Único efeito que exige GSAP: scrub é progresso atrelado à posição do
+     scroll, coisa que IntersectionObserver não faz.
+     background-size é composto pelo GPU; nada de layout. */
+  gsap.to(lapida, {
+    backgroundSize: '100% 100%',
+    ease: 'none',                 // scrub exige ease none
+    scrollTrigger: { trigger: lapida, start: 'top 78%', end: 'bottom 45%', scrub: 0.6 }
+  });
+
+  ScrollTrigger.refresh();
+});
+</script>
+</body>
+</html>
