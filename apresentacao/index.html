@@ -8,6 +8,12 @@
 <link rel="canonical" href="https://estudioopus.com.br/apresentacao/">
 <link rel="icon" href="../opus-favicon.svg" type="image/svg+xml">
 
+<!-- Artefato de compartilhamento direto, não ativo de busca. Fora do índice
+     para não disputar os mesmos termos com a home. "follow" de propósito:
+     o Google não indexa esta página, mas segue os links para os sites dos
+     clientes. -->
+<meta name="robots" content="noindex, follow">
+
 <!-- Preview do WhatsApp: é assim que o link aparece quando encaminhado. Crítico. -->
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://estudioopus.com.br/apresentacao/">
@@ -260,6 +266,20 @@ h1{
   transition:background-color var(--t-micro) var(--ease),transform var(--t-micro) var(--ease);
 }
 .cta:hover,.cta:focus-visible{background:#D4AF37;transform:translateY(-2px);outline:none}
+
+/* contatos secundários — Instagram e volta pra home.
+   Resolve o beco sem saída: antes, a única saída da página era o WhatsApp. */
+.contatos{
+  margin:var(--s2) 0 0;font-size:1rem;color:var(--alabastro-70);
+}
+.contatos a{
+  color:var(--alabastro);text-decoration:none;
+  background-image:linear-gradient(var(--dourado),var(--dourado));
+  background-repeat:no-repeat;background-size:0% 1px;background-position:0 100%;
+  transition:background-size var(--t-normal) var(--ease),color var(--t-micro) var(--ease);
+  padding-bottom:2px;
+}
+.contatos a:hover,.contatos a:focus-visible{background-size:100% 1px;color:var(--dourado);outline:none}
 .assinatura{
   margin:var(--s4) 0 0;padding-top:var(--s2);border-top:1px solid var(--fio);
   font-family:var(--mono);font-size:.8125rem;letter-spacing:.04em;
@@ -464,6 +484,13 @@ h1{
 
     <a class="cta reveal" href="https://wa.me/5521995764264?text=Ol%C3%A1%2C%20vim%20pela%20apresenta%C3%A7%C3%A3o%20da%20Opus%20Studio."
        target="_blank" rel="noopener">Conversar sobre o seu projeto</a>
+
+    <p class="contatos reveal">
+      ou veja o trabalho no
+      <a href="https://instagram.com/estudio.opus" target="_blank" rel="noopener">Instagram</a>
+      · conheça o estúdio em
+      <a href="https://estudioopus.com.br/">estudioopus.com.br</a>
+    </p>
 
     <div class="assinatura reveal">
       <span>Construtora Olympus — construtora — 2026</span>
